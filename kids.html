@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kids — Aura Fashion V8</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="category" data-category="Kids">
+
+<div id="welcomePopup" class="popup">
+  <div class="popup-card">
+    <h2>Welcome to Aura Fashion</h2>
+    <p>Choose your shopping experience</p>
+    <button type="button" id="btnStandard">Standard Shopping</button>
+    <button type="button" id="btnAccessibility">Accessibility Shopping</button>
+  </div>
+</div>
+
+<div id="accessibilityPopup" class="popup" style="display:none">
+  <div class="popup-card">
+    <h2>Accessibility Shopping</h2>
+    <p>Select the support mode that fits you best</p>
+    <button type="button" data-mode="visual">Visual Impairment</button>
+    <button type="button" data-mode="hearing">Hearing Impairment</button>
+    <button type="button" data-mode="motor">Motor Disability</button>
+    <button type="button" data-mode="cognitive">Cognitive Support</button>
+    <button type="button" id="btnRetry" class="btn-secondary">Retry Selection</button>
+  </div>
+</div>
+
+<div id="loginModal" class="popup" style="display:none">
+  <div class="popup-card modal-form">
+    <h2>Login</h2>
+    <p id="loginError" class="form-error" role="alert"></p>
+    <label>Email<input type="email" id="loginEmail" autocomplete="email"></label>
+    <label>Password<input type="password" id="loginPassword" autocomplete="current-password"></label>
+    <button type="button" id="loginSubmit">Login</button>
+    <button type="button" id="loginClose" class="btn-secondary">Cancel</button>
+    <p class="form-switch">No account? <button type="button" id="openRegister" class="link-btn">Register</button></p>
+  </div>
+</div>
+
+<div id="registerModal" class="popup" style="display:none">
+  <div class="popup-card modal-form">
+    <h2>Register</h2>
+    <p id="registerError" class="form-error" role="alert"></p>
+    <label>Username<input type="text" id="registerUsername" autocomplete="username"></label>
+    <label>Email<input type="email" id="registerEmail" autocomplete="email"></label>
+    <label>Password<input type="password" id="registerPassword" autocomplete="new-password"></label>
+    <button type="button" id="registerSubmit">Register</button>
+    <button type="button" id="registerClose" class="btn-secondary">Cancel</button>
+    <p class="form-switch">Have an account? <button type="button" id="openLogin" class="link-btn">Login</button></p>
+  </div>
+</div>
+
+<div id="visualAlert" class="visual-alert" role="status" aria-live="polite"></div>
+
+<header>
+  <div class="logo">AURA FASHION</div>
+  <span id="modeBadge" class="mode-badge"></span>
+  <nav>
+    <ul>
+      <li>Men
+        <div class="mega">
+          <div><h4>Clothing</h4><p>T-Shirts</p><p>Shirts</p><p>Jeans</p></div>
+          <div><h4>Footwear</h4><p>Sneakers</p><p>Formal Shoes</p></div>
+          <div><h4>Accessories</h4><p>Watches</p><p>Rings</p><p>Bracelets</p></div>
+        </div>
+      </li>
+      <li>Women
+        <div class="mega">
+          <div><h4>Clothing</h4><p>Tops</p><p>Dresses</p></div>
+          <div><h4>Footwear</h4><p>Heels</p><p>Sneakers</p></div>
+          <div><h4>Accessories</h4><p>Handbags</p><p>Earrings</p><p>Necklaces</p></div>
+        </div>
+      </li>
+      <li>Kids
+        <div class="mega">
+          <div><h4>Clothing</h4><p>T-Shirts</p><p>Dresses</p><p>Shorts</p></div>
+          <div><h4>Footwear</h4><p>Sneakers</p><p>Sandals</p></div>
+          <div><h4>Accessories</h4><p>Backpacks</p><p>Hats</p><p>Socks</p></div>
+        </div>
+      </li>
+      <li>New Arrivals
+        <div class="mega">
+          <div><h4>Featured</h4><p>Spring Collection</p><p>Summer Styles</p><p>Limited Edition</p></div>
+          <div><h4>Trending</h4><p>Best Sellers</p><p>Celebrity Picks</p></div>
+          <div><h4>Collections</h4><p>Streetwear</p><p>Formal</p><p>Casual</p></div>
+        </div>
+      </li>
+      <li>Sale
+        <div class="mega">
+          <div><h4>Discounts</h4><p>Up to 50% Off</p><p>Clearance</p><p>Bundle Deals</p></div>
+          <div><h4>Categories</h4><p>Men Sale</p><p>Women Sale</p><p>Kids Sale</p></div>
+          <div><h4>Special</h4><p>Flash Sale</p><p>Last Chance</p><p>Outlet</p></div>
+        </div>
+      </li>
+    </ul>
+  </nav>
+  <div class="header-actions">
+    <button type="button" id="readAloudBtn" class="read-aloud-btn" title="Read Aloud">Read Aloud</button>
+    <button type="button" class="icon-btn" id="headerSearchBtn" title="Search">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    </button>
+    <button type="button" class="icon-btn" title="Wishlist">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    </button>
+    <button type="button" class="icon-btn" title="Cart">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+    </button>
+    <button type="button" class="icon-btn" id="userBtn" title="Account">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    </button>
+    <span id="userDisplay" class="user-display"></span>
+  </div>
+</header>
+
+<section class="category-hero category-hero-kids">
+  <div class="category-hero-overlay">
+    <h1>Kids Collection</h1>
+    <p>Fun, comfortable styles for every adventure</p>
+  </div>
+</section>
+
+<section class="search">
+  <div class="search-bar">
+    <input id="searchInput" type="search" placeholder="Search within Kids..." aria-label="Search products">
+    <button type="button" id="searchClear" class="search-clear" aria-label="Clear search" title="Clear search">&times;</button>
+    <button type="button" id="searchBtn" class="search-btn">Search</button>
+  </div>
+  <p id="searchResults" class="search-results" aria-live="polite"></p>
+</section>
+
+<section class="products" id="productsSection">
+  <h2 id="productsTitle">Kids Products</h2>
+  <p id="productCount" class="product-count" aria-live="polite"></p>
+  <div class="product-grid" id="productGrid"></div>
+  <p id="noProducts" class="no-products" hidden>No products match your selection.</p>
+</section>
+
+<div id="productModal" class="popup" style="display:none" role="dialog" aria-modal="true" aria-labelledby="modalProductName">
+  <div class="popup-card product-modal-card">
+    <button type="button" id="productModalClose" class="modal-close" aria-label="Close">&times;</button>
+    <div class="product-modal-body">
+      <div class="product-modal-images">
+        <img id="modalMainImage" src="" alt="">
+        <img id="modalSecondaryImage" src="" alt="" class="modal-thumb">
+      </div>
+      <div class="product-modal-info">
+        <h2 id="modalProductName"></h2>
+        <p id="modalProductPrice" class="product-price"></p>
+        <p id="modalProductCategory" class="product-category"></p>
+        <p id="modalProductDesc"></p>
+        <div class="modal-options">
+          <div><strong>Sizes:</strong> <span id="modalSizes"></span></div>
+          <div><strong>Colors:</strong> <span id="modalColors"></span></div>
+        </div>
+        <button type="button" id="modalAddCart" class="btn-primary">Add To Cart</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="assistantBtn">
+  <svg class="icon icon-assistant" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  Aura Assistant
+</div>
+
+<div id="assistantBox">
+  <h3>Aura Accessibility Assistant</h3>
+  <div id="chatMessages" class="chat-messages"></div>
+  <div class="chat-input-row">
+    <input type="text" id="chatInput" placeholder="Ask Aura anything..." aria-label="Chat message">
+    <button type="button" id="chatSend">Send</button>
+  </div>
+  <div class="quick-actions">
+    <button type="button" data-action="visual">Visual Impairment</button>
+    <button type="button" data-action="hearing">Hearing Impairment</button>
+    <button type="button" data-action="motor">Motor Disability</button>
+    <button type="button" data-action="cognitive">Cognitive Support</button>
+    <button type="button" data-action="voice">Voice Commands</button>
+  </div>
+</div>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
