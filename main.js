@@ -115,7 +115,7 @@
   }
 
   function productsJsonPath() {
-    return getBasePath() + 'data/products.json';
+    return getBasePath() + './products.json';
   }
 
   function productPageUrl(id) {
